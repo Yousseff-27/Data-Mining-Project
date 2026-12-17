@@ -1,0 +1,3 @@
+Method,k,SSE,Silhouette,Samples
+K-Means,4,8156.62,0.5144,4338
+Hierarchical (ward),4,5865.36,0.4568,3000

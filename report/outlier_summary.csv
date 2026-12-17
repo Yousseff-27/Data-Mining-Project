@@ -1,0 +1,6 @@
+Method,Threshold,Flagged Outliers,Outlier %
+Standard Deviation,3.0,241,0.48
+IQR,1.5,4090,8.18
+Z-Score,3.0,241,0.48
+Mahalanobis Distance,3.5,469,1.17
+Isolation Forest,-6.116259740698588e-16,800,2.0

@@ -1,0 +1,10 @@
+Scaling,Method,Accuracy,Precision,Recall,F1-Score,ROC-AUC
+Unscaled,Logistic Regression,0.4835,0.026,0.7919,0.0504,0.6917
+Unscaled,K-Nearest Neighbors,0.9827,0.5,0.0058,0.0114,0.5469
+Unscaled,Random Forest,0.8553,0.0643,0.5434,0.115,0.7912
+StandardScaler,Logistic Regression,0.4831,0.026,0.7919,0.0503,0.6917
+StandardScaler,K-Nearest Neighbors,0.9827,0.5,0.0289,0.0546,0.5973
+StandardScaler,Random Forest,0.8553,0.0643,0.5434,0.115,0.791
+MinMaxScaler,Logistic Regression,0.4764,0.0258,0.7977,0.0501,0.6871
+MinMaxScaler,K-Nearest Neighbors,0.9827,0.5,0.0289,0.0546,0.6365
+MinMaxScaler,Random Forest,0.8552,0.0643,0.5434,0.1149,0.7911
