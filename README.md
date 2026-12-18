@@ -2,12 +2,21 @@
 
 A complete end-to-end university Data Mining project built on the real **UCI Online Retail** dataset (`541,909` transactions from a UK-based online retailer, Dec 2010 – Dec 2011), covering **Data Cleaning & Preprocessing**, **Exploratory Visualizations**, **Outlier Detection**, **Supervised Classification & Regression**, **Customer RFM Clustering**, **Apriori Association Rule Mining**, a **Streamlit GUI**, a **Jupyter Notebook**, automated **pytest** tests, and a **4-Section PDF Report**.
 
+## Team Members (Benha National University — BNU)
+
+| Student Name | Student ID |
+| :--- | :--- |
+| **Youssef Khaled Hamdy** | `23030226` |
+| **Amr Mahmoud Fathy** | `23030137` |
+| **Menna Emam Hassan** | `23030194` |
+| **Yasmin Reda Mohamed** | `23030214` |
+
 ---
 
 ## Project Architecture & Folder Structure
 
 ```text
-e:\data_mining project\
+mining_final/
 ├── app.py                              # Interactive Streamlit GUI application
 ├── requirements.txt                    # Python dependencies
 ├── README.md                           # Setup, architecture, run & test instructions

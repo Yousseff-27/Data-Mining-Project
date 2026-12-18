@@ -99,7 +99,7 @@ def is_retail_dataset(df: pd.DataFrame) -> bool:
 def detect_schema(df: pd.DataFrame) -> dict[str, Any]:
     """Inspect column types, candidate IDs, and dataset metadata."""
     numeric_cols = df.select_dtypes(include=["number"]).columns.tolist()
-    categorical_cols = df.select_dtypes(include=["object", "category", "str"]).columns.tolist()
+    categorical_cols = df.select_dtypes(include=["object", "category", "string"]).columns.tolist()
     datetime_cols = df.select_dtypes(include=["datetime"]).columns.tolist()
 
     id_like_cols: list[str] = []

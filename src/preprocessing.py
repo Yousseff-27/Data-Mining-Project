@@ -64,7 +64,7 @@ def unify_text_columns(df: pd.DataFrame, columns: list[str] | None = None) -> pd
     target_cols = (
         columns
         if columns is not None
-        else out.select_dtypes(include=["object", "str"]).columns.tolist()
+        else out.select_dtypes(include=["object", "string"]).columns.tolist()
     )
     for col in target_cols:
         if col not in out.columns:
@@ -221,14 +221,15 @@ def clean_generic_dataset(
         work = work.dropna(subset=[target_col]).copy()
 
     num_cols = [c for c in work.select_dtypes(include=["number"]).columns if c != target_col]
-    cat_cols = [c for c in work.select_dtypes(include=["object", "category", "str"]).columns if c != target_col]
+    cat_cols = [c for c in work.select_dtypes(include=["object", "category", "string"]).columns if c != target_col]
 
     if num_cols:
         num_imputer = SimpleImputer(strategy=numeric_impute)
         work[num_cols] = num_imputer.fit_transform(work[num_cols])
 
     if cat_cols:
-        cat_imputer = SimpleImputer(strategy=categorical_impute)
+        work[cat_cols] = work[cat_cols].astype(object).where(work[cat_cols].notna(), np.nan)
+        cat_imputer = SimpleImputer(strategy=categorical_impute, missing_values=np.nan)
         work[cat_cols] = cat_imputer.fit_transform(work[cat_cols])
 
     work = work.reset_index(drop=True)

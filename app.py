@@ -8,7 +8,14 @@ import pandas as pd
 import seaborn as sns
 import streamlit as st
 
-from src.data_loader import DataValidationError, detect_schema, is_retail_dataset, load_csv, load_default_dataset
+from src.data_loader import (
+    FULL_DATASET_PATH,
+    DataValidationError,
+    detect_schema,
+    is_retail_dataset,
+    load_csv,
+    load_default_dataset,
+)
 from src.evaluation import evaluate_classification, evaluate_regression
 from src.models.association_rules import run_apriori
 from src.models.clustering import compute_kmeans_elbow, run_hierarchical, run_kmeans
@@ -61,12 +68,22 @@ if "raw_df" not in st.session_state:
     st.session_state.dataset_label = None
 
 if data_source == "Default Real Dataset (UCI Online Retail)":
-    use_full = st.sidebar.checkbox("Use full 541k dataset (slower)", value=False)
+    has_full_csv = FULL_DATASET_PATH.exists()
+    if has_full_csv:
+        use_full = st.sidebar.checkbox("Use full 541k dataset (slower)", value=False)
+    else:
+        use_full = False
+        st.sidebar.caption(
+            "Using bundled Nov 2011 real slice (84,711 rows). "
+            "Run `python scripts/download_data.py` to download the full 541k dataset."
+        )
     if st.sidebar.button("Load Default Dataset", width="stretch") or st.session_state.raw_df is None:
         try:
             st.session_state.raw_df = load_default_dataset(full=use_full)
             st.session_state.dataset_label = (
-                "UCI Online Retail (Full)" if use_full else "UCI Online Retail (Nov 2011 Real Slice)"
+                "UCI Online Retail (Full — 541,909 rows)"
+                if (use_full and has_full_csv)
+                else "UCI Online Retail (Nov 2011 Real Slice — 84,711 rows)"
             )
         except Exception as exc:
             st.sidebar.error(f"Failed to load default dataset: {exc}")
